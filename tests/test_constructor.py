@@ -15,49 +15,31 @@ class TestConstructorPage:
         wait.until(
             EC.element_to_be_clickable(MainPageLocators.sauces_btn)
         ).click()
-        wait.until(
+        bun_tab = wait.until(
             EC.element_to_be_clickable(MainPageLocators.bun_btn)
-        ).click()
-
-        assert wait.until(
-            lambda browser: (
-                'tab_type_current'
-                in browser.find_element(
-                    *MainPageLocators.bun_btn
-                ).get_attribute('class')
-            )
         )
+        bun_tab.click()
+
+        assert 'tab_type_current' in bun_tab.get_attribute('class')
 
     def test_transition_to_sauces_success(self, driver):
         driver.get(URLS.MAIN_PAGE_URL)
         wait = WebDriverWait(driver, TIMEOUT)
 
-        wait.until(
+        sauces_tab = wait.until(
             EC.element_to_be_clickable(MainPageLocators.sauces_btn)
-        ).click()
-
-        assert wait.until(
-            lambda browser: (
-                'tab_type_current'
-                in browser.find_element(
-                    *MainPageLocators.sauces_btn
-                ).get_attribute('class')
-            )
         )
+        sauces_tab.click()
+
+        assert 'tab_type_current' in sauces_tab.get_attribute('class')
 
     def test_transition_to_toppings_success(self, driver):
         driver.get(URLS.MAIN_PAGE_URL)
         wait = WebDriverWait(driver, TIMEOUT)
 
-        wait.until(
+        toppings_tab = wait.until(
             EC.element_to_be_clickable(MainPageLocators.toppings_btn)
-        ).click()
-
-        assert wait.until(
-            lambda browser: (
-                'tab_type_current'
-                in browser.find_element(
-                    *MainPageLocators.toppings_btn
-                ).get_attribute('class')
-            )
         )
+        toppings_tab.click()
+
+        assert 'tab_type_current' in toppings_tab.get_attribute('class')

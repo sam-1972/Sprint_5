@@ -13,11 +13,13 @@ class TestRegistrationPage:
         register_user(driver, user)
         wait = WebDriverWait(driver, TIMEOUT)
 
-        assert wait.until(
+        login_button = wait.until(
             EC.visibility_of_element_located(
                 AuthPageLocators.login_account_btn
             )
-        ).is_displayed()
+        )
+
+        assert login_button.is_displayed()
 
     def test_registration_incorrect_password_check_error(
         self,
@@ -28,8 +30,10 @@ class TestRegistrationPage:
         register_user(driver, user)
         wait = WebDriverWait(driver, TIMEOUT)
 
-        assert wait.until(
+        password_error = wait.until(
             EC.visibility_of_element_located(
                 RegistrationPageLocators.error_message_incorrect_password
             )
-        ).is_displayed()
+        )
+
+        assert password_error.is_displayed()

@@ -26,10 +26,10 @@ class TestLogin:
         ).click()
 
         login_user(driver, user)
+        wait.until(EC.url_to_be(URLS.MAIN_PAGE_URL))
+        current_url = driver.current_url
 
-        assert wait.until(
-            EC.url_to_be(URLS.MAIN_PAGE_URL)
-        )
+        assert current_url == URLS.MAIN_PAGE_URL
 
     def test_login_in_personal_account_btn_success(self, driver):
         user = create_registered_user(driver)
@@ -43,10 +43,10 @@ class TestLogin:
         ).click()
 
         login_user(driver, user)
+        wait.until(EC.url_to_be(URLS.MAIN_PAGE_URL))
+        current_url = driver.current_url
 
-        assert wait.until(
-            EC.url_to_be(URLS.MAIN_PAGE_URL)
-        )
+        assert current_url == URLS.MAIN_PAGE_URL
 
     @pytest.mark.parametrize(
         'page_url, login_link',
@@ -76,7 +76,7 @@ class TestLogin:
         ).click()
 
         login_user(driver, user)
+        wait.until(EC.url_to_be(URLS.MAIN_PAGE_URL))
+        current_url = driver.current_url
 
-        assert wait.until(
-            EC.url_to_be(URLS.MAIN_PAGE_URL)
-        )
+        assert current_url == URLS.MAIN_PAGE_URL

@@ -27,9 +27,10 @@ class TestProfileArea:
             )
         ).click()
 
-        assert wait.until(
-            EC.url_to_be(URLS.PROFILE_PAGE_URL)
-        )
+        wait.until(EC.url_to_be(URLS.PROFILE_PAGE_URL))
+        current_url = driver.current_url
+
+        assert current_url == URLS.PROFILE_PAGE_URL
 
     @pytest.mark.parametrize(
         'locator',
@@ -60,9 +61,10 @@ class TestProfileArea:
             EC.element_to_be_clickable(locator)
         ).click()
 
-        assert wait.until(
-            EC.url_to_be(URLS.MAIN_PAGE_URL)
-        )
+        wait.until(EC.url_to_be(URLS.MAIN_PAGE_URL))
+        current_url = driver.current_url
+
+        assert current_url == URLS.MAIN_PAGE_URL
 
     def test_logout_from_personal_area_success(self, driver):
         create_and_login_user(driver)
@@ -84,8 +86,10 @@ class TestProfileArea:
             )
         ).click()
 
-        assert wait.until(
+        login_button = wait.until(
             EC.visibility_of_element_located(
                 AuthPageLocators.login_account_btn
             )
-        ).is_displayed()
+        )
+
+        assert login_button.is_displayed()
